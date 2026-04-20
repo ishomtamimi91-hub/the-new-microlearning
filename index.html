@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microlearning Fiqih XI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Fiqih XI: Muamalah</h1>
+            <p>Model Microlearning - Interactive Worksheet</p>
+            <button id="theme-toggle" onclick="toggleDarkMode()">🌙 Mode</button>
+        </header>
+
+        <div id="progress-bar-container">
+            <div id="progress-bar"></div>
+        </div>
+
+        <main id="worksheet-container">
+            <section class="step active" id="step1">
+                <h2>Langkah 1: Tanggapan Langsung</h2>
+                <div class="input-group">
+                    <label>Nama Lengkap:</label>
+                    <input type="text" id="nama" placeholder="Tulis namamu...">
+                </div>
+                <div class="input-group">
+                    <label>Kelas:</label>
+                    <input type="text" id="kelas" placeholder="Contoh: XI-A">
+                </div>
+                <hr>
+                <p>1. Apa yang kamu pahami dari video? [1]</p>
+                <textarea id="ws1_q1"></textarea>
+
+                <p>2. Seberapa yakin kamu memahami materi? [1]</p>
+                <div class="radio-group">
+                    <label><input type="radio" name="confidence" value="Sangat Yakin"> Sangat Yakin</label>
+                    <label><input type="radio" name="confidence" value="Yakin"> Yakin</label>
+                    <label><input type="radio" name="confidence" value="Ragu"> Ragu</label>
+                    <label><input type="radio" name="confidence" value="Tidak Yakin"> Tidak Yakin</label>
+                </div>
+
+                <p>3. Apakah video cukup untuk memahami materi? [1]</p>
+                <textarea id="ws1_q3"></textarea>
+                <button onclick="nextStep(2)">Lanjut ke Refleksi →</button>
+            </section>
+
+            <section class="step" id="step2">
+                <h2>Langkah 2: Konflik Reflektif</h2>
+                <p>1. Apakah pemahamanmu sudah lengkap? [1]</p>
+                <textarea id="ws2_q1"></textarea>
+                <p>2. Apa yang masih membingungkan? [1]</p>
+                <textarea id="ws2_q2"></textarea>
+                <p>3. Mengapa kita bisa merasa sudah paham? [1]</p>
+                <textarea id="ws2_q3"></textarea>
+                <p>4. Apa yang akan kamu lakukan untuk memahami lebih dalam? [1]</p>
+                <textarea id="ws2_q4"></textarea>
+                <div class="btn-nav">
+                    <button class="btn-back" onclick="nextStep(1)">← Kembali</button>
+                    <button onclick="nextStep(3)">Lanjut ke Materi Dalam →</button>
+                </div>
+            </section>
+
+            <section class="step" id="step3">
+                <h2>Langkah 3: Pembelajaran Mendalam</h2>
+                <p>1. Jelaskan konsep jual beli dalam Islam. [1]</p>
+                <textarea id="ws3_q1"></textarea>
+                <p>2. Apa syarat sah jual beli? [2]</p>
+                <textarea id="ws3_q2"></textarea>
+                <p>3. Berikan contoh praktik yang sesuai dan tidak sesuai syariat. [2]</p>
+                <textarea id="ws3_q3"></textarea>
+                <p>4. Apa pelajaran berharga yang kamu dapatkan hari ini? [2]</p>
+                <textarea id="ws3_q4"></textarea>
+                <div class="btn-nav">
+                    <button class="btn-back" onclick="nextStep(2)">← Kembali</button>
+                    <button class="btn-save" onclick="saveAll()">Simpan & Selesai</button>
+                </div>
+            </section>
+        </main>
+
+        <div id="feedback-area" class="hidden">
+            <div class="card-feedback">
+                <h3>Alhamdulillah!</h3>
+                <p id="feedback-text"></p>
+                <button onclick="location.reload()">Isi Ulang</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
